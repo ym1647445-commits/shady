@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شادي | مخترع صغير</title>
+  <meta name="description" content="موقع شخصي لشادي (12 سنة) موهوب في الاختراعات والابتكار." />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text: #e9eefb;
+      --muted: rgba(233,238,251,.75);
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --accent: #7c5cff;
+      --accent2:#00d4ff;
+      --ok:#32d583;
+      --warn:#ffcc66;
+      --danger:#ff5c7a;
+
+      --radius: 22px;
+      --radius2: 16px;
+
+      --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+    }
+
+    /* Light theme */
+    body[data-theme="light"]{
+      --bg: #f6f7fb;
+      --panel: rgba(0,0,0,.04);
+      --panel2: rgba(0,0,0,.06);
+      --text: #0e1a2b;
+      --muted: rgba(14,26,43,.72);
+      --border: rgba(14,26,43,.12);
+      --shadow: 0 18px 50px rgba(10,20,40,.12);
+      --accent: #5b5cff;
+      --accent2:#00a3ff;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(124,92,255,.35), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(0,212,255,.25), transparent 55%),
+                  radial-gradient(900px 700px at 50% 95%, rgba(50,213,131,.18), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width:min(1100px, 92vw); margin-inline:auto; }
+
+    /* Top bar */
+    .topbar{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    body[data-theme="light"] .topbar{
+      background: linear-gradient(to bottom, rgba(255,255,255,.75), rgba(255,255,255,.25));
+    }
+
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 0;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 30px rgba(124,92,255,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:before{
+      content:"";
+      position:absolute; inset:-30%;
+      background: conic-gradient(from 180deg, rgba(255,255,255,.0), rgba(255,255,255,.55), rgba(255,255,255,.0));
+      animation: spin 2.6s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .nav{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-start;
+    }
+    .nav a{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: .18s ease;
+      font-weight:600;
+      font-size: 14px;
+    }
+    .nav a:hover{ transform: translateY(-1px); background: var(--panel2); }
+
+    .actions{ display:flex; align-items:center; gap:10px; }
+    .btn{
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      transition: .18s ease;
+      font-weight:700;
+      font-size: 14px;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: var(--panel2); }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 40px rgba(0,212,255,.16);
+    }
+    .btn.primary:hover{ filter: brightness(1.06); }
+
+    /* Hero */
+    .hero{
+      padding: 36px 0 22px;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-card{
+      padding: 22px;
+      position:relative;
+      isolation:isolate;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(600px 200px at 25% 0%, rgba(124,92,255,.32), transparent 70%),
+        radial-gradient(500px 200px at 70% 0%, rgba(0,212,255,.22), transparent 70%);
+      z-index:-1;
+    }
+
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124,92,255,.12);
+      border: 1px solid rgba(124,92,255,.25);
+      color: var(--text);
+      font-weight:800;
+      font-size: 13px;
+    }
+
+    .h1{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.15;
+      letter-spacing:.2px;
+      font-weight: 900;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 0 0 16px;
+    }
+
+    .quick{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .pill{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      font-weight:800;
+      font-size: 13px;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+
+    .side-card{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .stat{
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 14px 14px;
+      border-radius: var(--radius2);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+    }
+    .stat b{ font-size: 15px; }
+    .stat span{ color: var(--muted); font-weight:700; }
+
+    /* Sections */
+    section{ padding: 22px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-weight:700;
+    }
+
+    /* Skills */
+    .skills{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px){ .skills{ grid-template-columns: 1fr; } }
+
+    .skill{
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition:.18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .skill:hover{ transform: translateY(-2px); }
+    .skill .top{
+      display:flex; align-items:center; gap:10px;
+      margin-bottom: 10px;
+    }
+    .icon{
+      width:40px; height:40px; border-radius: 14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(0,212,255,.14));
+      border: 1px solid var(--border);
+      font-size: 18px;
+    }
+    .skill h3{ margin:0; font-size: 16px; font-weight:900; }
+    .skill p{ margin:0; color: var(--muted); line-height:1.7; font-weight:650; }
+
+    .bar{
+      margin-top: 12px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--border);
+      overflow:hidden;
+    }
+    body[data-theme="light"] .bar{ background: rgba(0,0,0,.05); }
+    .bar > i{
+      display:block; height:100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1s ease;
+    }
+
+    /* Gallery (exactly 5 images) */
+    .gallery-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){ .gallery-wrap{ grid-template-columns: 1fr; } }
+
+    .gallery{
+      padding: 14px;
+    }
+    .viewer{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      position:relative;
+      min-height: 360px;
+    }
+    .viewer img{
+      width:100%; height: 420px; object-fit: cover;
+      display:block;
+      transform: scale(1.02);
+      filter: saturate(1.05) contrast(1.02);
+    }
+    @media (max-width: 900px){
+      .viewer img{ height: 360px; }
+    }
+    .viewer .cap{
+      position:absolute; inset:auto 12px 12px 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+      font-weight: 900;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    body[data-theme="light"] .viewer .cap{
+      background: rgba(255,255,255,.65);
+      border-color: rgba(14,26,43,.12);
+    }
+
+    .thumbs{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumbs button{
+      padding:0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow:hidden;
+      background: transparent;
+      cursor:pointer;
+      transition: .16s ease;
+      transform: translateY(0);
+    }
+    .thumbs button:hover{ transform: translateY(-1px); }
+    .thumbs img{
+      width:100%; height: 72px; object-fit: cover; display:block;
+      opacity: .9;
+    }
+    .thumbs button[aria-current="true"]{
+      outline: 2px solid rgba(124,92,255,.55);
+      border-color: rgba(124,92,255,.35);
+    }
+
+    /* About/Projects */
+    .about{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .list{
+      display:grid;
+      gap:10px;
+    }
+    .item{
+      padding: 14px;
+      border-radius: var(--radius2);
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .dot{
+      width:12px; height:12px; border-radius: 999px;
+      background: var(--ok);
+      margin-top: 6px;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 6px rgba(50,213,131,.12);
+    }
+
+    /* Contact */
+    .contact{
+      padding: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .contact .text{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .contact .text b{ font-size: 16px; }
+    .contact .text span{ color: var(--muted); font-weight: 700; }
+
+    /* Floating WhatsApp */
+    .float-wa{
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(50,213,131,.95), rgba(0,212,255,.55));
+      color: #0b1220;
+      font-weight: 1000;
+      box-shadow: 0 18px 55px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.25);
+      transform: translateZ(0);
+    }
+    .float-wa small{
+      font-weight: 900;
+      opacity:.9;
+    }
+    .pulse{
+      width:12px; height:12px; border-radius:999px;
+      background:#0b1220;
+      box-shadow: 0 0 0 0 rgba(11,18,32,.35);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(11,18,32,.35);}
+      70%{ box-shadow: 0 0 0 14px rgba(11,18,32,0);}
+      100%{ box-shadow: 0 0 0 0 rgba(11,18,32,0);}
+    }
+
+    /* Reveal */
+    .reveal{ opacity:0; transform: translateY(10px); transition: .6s ease; }
+    .reveal.on{ opacity:1; transform: translateY(0); }
+
+    footer{
+      padding: 26px 0 90px;
+      color: var(--muted);
+      text-align:center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <!-- WhatsApp Floating -->
+  <a class="float-wa" href="https://wa.me/201225721961" target="_blank" rel="noopener">
+    <span class="pulse" aria-hidden="true"></span>
+    واتساب شادي
+    <small>01225721961</small>
+  </a>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:1000; line-height:1;">شادي</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:800;">مخترع صغير • 12 سنة</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="التنقل">
+        <a href="#about">عن شادي</a>
+        <a href="#skills">المهارات</a>
+        <a href="#gallery">الصور</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="actions">
+        <button class="btn" id="themeBtn" type="button" aria-label="تبديل الوضع">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">الوضع المسائي</span>
+        </button>
+        <a class="btn primary" href="#contact">ابدأ التواصل ✨</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="card hero-card reveal">
+        <span class="badge">⚡ موهبة الاختراعات والابتكار</span>
+        <h1 class="h1">أنا شادي… بحب أحوّل الأفكار لاختراعات حقيقية 🚀</h1>
+        <p class="sub">
+          عندي شغف بالإلكترونيات، التجارب، وتجميع القطع، وبحب أعمل مشاريع مفيدة بطرق بسيطة وذكية.
+          هدفي إني أتعلم كل يوم حاجة جديدة وأطلع بفكرة أحسن من اللي قبلها.
+        </p>
+
+        <div class="quick">
+          <div class="pill">🧠 تفكير منطقي</div>
+          <div class="pill">🧰 شغل يدوي وتجميع</div>
+          <div class="pill">🔌 إلكترونيات بسيطة</div>
+          <div class="pill">💡 أفكار جديدة</div>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="https://wa.me/201225721961" target="_blank" rel="noopener">راسلني واتساب</a>
+          <a class="btn" href="#gallery">شوف صوري</a>
+        </div>
+      </div>
+
+      <aside class="card side-card reveal">
+        <div class="stat">
+          <b>السن</b>
+          <span>12 سنة</span>
+        </div>
+        <div class="stat">
+          <b>المجال</b>
+          <span>اختراعات • ابتكار • تجارب</span>
+        </div>
+        <div class="stat">
+          <b>الحلم</b>
+          <span>أعمل مشروع يغيّر حياة الناس</span>
+        </div>
+        <div class="stat">
+          <b>التواصل</b>
+          <span>واتساب مباشر</span>
+        </div>
+
+        <div style="padding:14px; border-radius:var(--radius); background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(0,212,255,.12)); border:1px solid var(--border);">
+          <div style="font-weight:1000;">لمسة حيوية ✨</div>
+          <div style="color:var(--muted); font-weight:750; margin-top:6px; line-height:1.7;">
+            الموقع فيه أنيميشن لطيف + جاليري تفاعلي + وضع صباحي ومسائي.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>عن شادي</h2>
+        <p>نبذة سريعة + أفكار مشاريع</p>
+      </div>
+
+      <div class="card about reveal">
+        <div class="list">
+          <div class="item">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <b>أنا بحب الاختراعات</b>
+              <div style="color:var(--muted); font-weight:700; margin-top:4px; line-height:1.7;">
+                بحب أجرّب وأفك وأركّب… وأوصل لفكرة تعمل حاجة مفيدة أو ممتعة.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <span class="dot" aria-hidden="true" style="background:var(--warn); box-shadow:0 0 0 6px rgba(255,204,102,.12);"></span>
+            <div>
+              <b>أفكار مشاريع</b>
+              <div style="color:var(--muted); font-weight:700; margin-top:4px; line-height:1.7;">
+                إنذار بسيط للغرفة • منظم مكتب ذكي • إضاءة تشتغل بالحركة • نموذج روبوت صغير للتعلم.
+              </div>
+            </div>
+          </div>
+
+          <div class="item">
+            <span class="dot" aria-hidden="true" style="background:var(--accent2); box-shadow:0 0 0 6px rgba(0,212,255,.12);"></span>
+            <div>
+              <b>أسلوبي</b>
+              <div style="color:var(--muted); font-weight:700; margin-top:4px; line-height:1.7;">
+                بفكر خطوة خطوة، وبحب أجرب أكتر من حل لحد ما أوصل لأفضل نتيجة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>المهارات</h2>
+        <p>شكل عصري + مؤشرات مستوى</p>
+      </div>
+
+      <div class="skills">
+        <div class="skill reveal" data-level="85">
+          <div class="top">
+            <div class="icon">🧠</div>
+            <div>
+              <h3>حل المشكلات</h3>
+              <p>أفهم المشكلة وأقسمها لخطوات بسيطة.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="skill reveal" data-level="78">
+          <div class="top">
+            <div class="icon">🧰</div>
+            <div>
+              <h3>تجميع وشغل يدوي</h3>
+              <p>تركيب وتجارب عملية وتجهيز نماذج.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="skill reveal" data-level="72">
+          <div class="top">
+            <div class="icon">🔌</div>
+            <div>
+              <h3>إلكترونيات بسيطة</h3>
+              <p>توصيلات وفهم الأساسيات وتجارب.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="skill reveal" data-level="80">
+          <div class="top">
+            <div class="icon">💡</div>
+            <div>
+              <h3>ابتكار أفكار</h3>
+              <p>أفكار جديدة وحلول مختلفة.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="skill reveal" data-level="68">
+          <div class="top">
+            <div class="icon">🧪</div>
+            <div>
+              <h3>تجارب وملاحظة</h3>
+              <p>أجرب وأسجل اللي حصل وأحسّن.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="skill reveal" data-level="74">
+          <div class="top">
+            <div class="icon">🎯</div>
+            <div>
+              <h3>تركيز والتزام</h3>
+              <p>أكمل اللي بدأته لحد ما ينجح.</p>
+            </div>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery (5 images exactly) -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>صور شادي</h2>
+        <p>5 صور تفاعلية (اختاري صورة للتكبير)</p>
+      </div>
+
+      <div class="gallery-wrap">
+        <div class="card gallery reveal">
+          <div class="viewer">
+            <img id="mainImg" src="IMG/photo1.jpg" alt="صورة شادي 1" />
+            <div class="cap">
+              <span id="capText">صورة 1 / 5</span>
+              <span style="color:var(--muted); font-weight:900;">❤️ ✨</span>
+            </div>
+          </div>
+
+          <div class="thumbs" role="tablist" aria-label="معرض الصور">
+            <button class="thumb" aria-current="true" data-index="0" type="button" title="صورة 1">
+              <img src="IMG/photo1.jpg" alt="مصغّر 1">
+            </button>
+            <button class="thumb" aria-current="false" data-index="1" type="button" title="صورة 2">
+              <img src="IMG/photo2.jpg" alt="مصغّر 2">
+            </button>
+            <button class="thumb" aria-current="false" data-index="2" type="button" title="صورة 3">
+              <img src="IMG/photo3.jpg" alt="مصغّر 3">
+            </button>
+            <button class="thumb" aria-current="false" data-index="3" type="button" title="صورة 4">
+              <img src="IMG/photo4.jpg" alt="مصغّر 4">
+            </button>
+            <button class="thumb" aria-current="false" data-index="4" type="button" title="صورة 5">
+              <img src="IMG/photo5.jpg" alt="مصغّر 5">
+            </button>
+          </div>
+        </div>
+
+        <div class="card about reveal">
+          <b style="font-size:18px;">ليه الموقع “حيّ”؟</b>
+          <div style="color:var(--muted); font-weight:750; line-height:1.8;">
+            • أنيميشن بسيط وراقي<br/>
+            • جاليري تفاعلي للصور<br/>
+            • مهارات بمؤشر مستوى يتحرك لوحده<br/>
+            • زر واتساب ثابت لسهولة التواصل
+          </div>
+
+          <div style="margin-top:8px; padding:14px; border-radius:var(--radius); border:1px solid var(--border); background: var(--panel2);">
+            <b>ملاحظة</b>
+            <div style="color:var(--muted); font-weight:750; margin-top:6px; line-height:1.7;">
+              لو عايزين نضيف “مشاريع شادي” بصور ومقاطع قصيرة أو شهادات/جوائز—قولي وأنا أرتبها بشكل أقوى.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>تواصل</h2>
+        <p>زر واتساب مباشر</p>
+      </div>
+
+      <div class="card contact reveal">
+        <div class="text">
+          <b>تواصل مع شادي على واتساب</b>
+          <span>01225721961</span>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="https://wa.me/201225721961" target="_blank" rel="noopener">فتح واتساب الآن ✅</a>
+          <button class="btn" id="copyBtn" type="button">نسخ الرقم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    © <span id="year"></span> — موقع شادي الشخصي • تصميم عصري وواضح
+  </footer>
+
+  <script>
+    // ---- Theme toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    function setTheme(t){
+      document.body.setAttribute("data-theme", t);
+      const isLight = t === "light";
+      themeIcon.textContent = isLight ? "☀️" : "🌙";
+      themeText.textContent = isLight ? "الوضع الصباحي" : "الوضع المسائي";
+      localStorage.setItem("shady_theme", t);
+    }
+    setTheme(localStorage.getItem("shady_theme") || "dark");
+
+    themeBtn.addEventListener("click", () => {
+      const cur = document.body.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // ---- Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ---- Copy phone
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      const phone = "01225721961";
+      try{
+        await navigator.clipboard.writeText(phone);
+        copyBtn.textContent = "اتنسخ ✅";
+        setTimeout(()=> copyBtn.textContent = "نسخ الرقم", 1200);
+      }catch(e){
+        alert("انسخي الرقم يدويًا: " + phone);
+      }
+    });
+
+    // ---- Gallery (5 images)
+    const images = [
+      {src:"IMG/photo1.jpg", alt:"صورة شادي 1"},
+      {src:"IMG/photo2.jpg", alt:"صورة شادي 2"},
+      {src:"IMG/photo3.jpg", alt:"صورة شادي 3"},
+      {src:"IMG/photo4.jpg", alt:"صورة شادي 4"},
+      {src:"IMG/photo5.jpg", alt:"صورة شادي 5"},
+    ];
+    const mainImg = document.getElementById("mainImg");
+    const capText = document.getElementById("capText");
+    const thumbs = Array.from(document.querySelectorAll(".thumb"));
+
+    function show(i){
+      const item = images[i];
+      mainImg.src = item.src;
+      mainImg.alt = item.alt;
+      capText.textContent = `صورة ${i+1} / 5`;
+      thumbs.forEach((b,idx)=> b.setAttribute("aria-current", idx===i ? "true":"false"));
+    }
+    thumbs.forEach(btn=>{
+      btn.addEventListener("click", ()=> show(Number(btn.dataset.index)));
+    });
+
+    // ---- Reveal + skill bars animation
+    const reveals = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.classList.add("on");
+
+          // animate skill bar when in view
+          if(ent.target.classList.contains("skill")){
+            const level = ent.target.getAttribute("data-level") || "70";
+            const bar = ent.target.querySelector(".bar > i");
+            requestAnimationFrame(()=> bar.style.width = level + "%");
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    reveals.forEach(el=> io.observe(el));
+
+    // ---- Optional: auto-cycle gallery (gentle)
+    let idx = 0;
+    setInterval(()=>{
+      idx = (idx + 1) % 5;
+      // only auto-cycle if gallery is on screen
+      const gallerySection = document.getElementById("gallery");
+      const rect = gallerySection.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if(inView) show(idx);
+    }, 4500);
+  </script>
+</body>
+</html>
